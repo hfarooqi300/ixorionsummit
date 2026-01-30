@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ixorion Career Consulting | Executive Resume & Career Advisory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a2540;
+            --accent: #c9a55c;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text: #2d3748;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 165, 92, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-cta:hover {
+            background: #b89445;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 165, 92, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #0d3a5f 100%);
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-cta:hover {
+            background: #b89445;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(201, 165, 92, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--white);
+            padding: 4rem 2rem;
+            border-bottom: 1px solid rgba(201, 165, 92, 0.1);
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-top-color: var(--accent);
+        }
+
+        .service-tier {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-price {
+            font-size: 3rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-card li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(201, 165, 92, 0.1);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        .service-cta {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .service-cta:hover {
+            background: #0d3a5f;
+            transform: translateY(-2px);
+        }
+
+        .featured {
+            position: relative;
+            border: 2px solid var(--accent);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .testimonial-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            background: #e2e8f0;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .process-number {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .trust-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .trust-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .trust-card p {
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .trust-card strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #b89445 100%);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 165, 92, 0.2);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">IXORION</div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="nav-cta" target="_blank">Apply for Service</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Career Trajectory</h1>
+            <p class="hero-subtitle">Strategic resume transformation and executive career coaching for ambitious professionals targeting $100K+ roles</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="hero-cta" target="_blank">Apply for Service</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>$150K+</h3>
+                <p>Average Client Salary Increase</p>
+            </div>
+            <div class="stat-item">
+                <h3>94%</h3>
+                <p>Interview Success Rate</p>
+            </div>
+            <div class="stat-item">
+                <h3>30 Days</h3>
+                <p>Average Time to Offer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="section-header">
+            <h2>Investment Packages</h2>
+            <p>Choose the level of support that aligns with your career ambitions</p>
+        </div>
+        <div class="services-grid">
+            <!-- Foundation Package -->
+            <div class="service-card">
+                <div class="service-tier">Foundation</div>
+                <h3>Resume Transformation</h3>
+                <div class="service-price">$297</div>
+                <ul>
+                    <li>Complete resume redesign & optimization</li>
+                    <li>Multiple versions tailored to target roles</li>
+                    <li>ATS-optimized formatting</li>
+                    <li>Achievement quantification strategy</li>
+                    <li>LinkedIn profile optimization guide</li>
+                    <li>Professional development roadmap</li>
+                    <li>7-day revision period</li>
+                </ul>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="service-cta" target="_blank">Apply Now</a>
+            </div>
+
+            <!-- Ascent Package -->
+            <div class="service-card featured">
+                <div class="featured-badge">Most Popular</div>
+                <div class="service-tier">Ascent</div>
+                <h3>Career Acceleration</h3>
+                <div class="service-price">$597</div>
+                <ul>
+                    <li>Everything in Foundation</li>
+                    <li>3 one-hour coaching sessions</li>
+                    <li>Interview preparation & strategy</li>
+                    <li>Salary negotiation guidance</li>
+                    <li>Job search strategy development</li>
+                    <li>Personal branding consultation</li>
+                    <li>30-day email support</li>
+                </ul>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="service-cta" target="_blank">Apply Now</a>
+            </div>
+
+            <!-- Summit Package -->
+            <div class="service-card">
+                <div class="service-tier">Summit</div>
+                <h3>Executive Partnership</h3>
+                <div class="service-price">$997</div>
+                <ul>
+                    <li>Everything in Ascent</li>
+                    <li>6 one-hour coaching sessions</li>
+                    <li>Complete LinkedIn transformation</li>
+                    <li>Executive presence development</li>
+                    <li>Network expansion strategy</li>
+                    <li>C-suite positioning & messaging</li>
+                    <li>90-day ongoing support</li>
+                </ul>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="service-cta" target="_blank">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>Client Success Stories</h2>
+            <p>Real transformations from professionals who invested in their future</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I never imagined I could transition from coaching tennis to corporate leadership. Ixorion didn't just rewrite my resume—they helped me reposition my entire professional identity. I'm now earning well into six figures doing work I love."</p>
+                <p class="testimonial-author">Yassir Bouyahya</p>
+                <p class="testimonial-role">Tennis Coach → Senior Training & Development Manager</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The career coaching sessions were game-changing. I went from being overlooked to receiving multiple offers above my target salary range."</p>
+                <p class="testimonial-author">Marcus Johnson</p>
+                <p class="testimonial-role">Operations Manager → VP of Operations</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I was stuck in my career for years. The strategic approach to positioning myself opened doors I didn't even know existed."</p>
+                <p class="testimonial-author">Alexandra Chen</p>
+                <p class="testimonial-role">Marketing Specialist → Head of Growth Marketing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="services">
+        <div class="section-header">
+            <h2>What Happens Next</h2>
+            <p>Our selective application process ensures quality results for every client</p>
+        </div>
+        <div class="process-container">
+            <div class="process-step">
+                <div class="process-number">1</div>
+                <h3>Submit Application</h3>
+                <p>Complete our brief intake form (2 minutes). Upload your current resume and LinkedIn profile.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">2</div>
+                <h3>Receive Invoice</h3>
+                <p>Approved applicants receive an invoice within 12 hours. Valid for 24 hours only.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">3</div>
+                <h3>Reserve Your Slot</h3>
+                <p>Pay 50% deposit to secure your position. Your slot is not reserved until payment is received.</p>
+            </div>
+            <div class="process-step">
+                <div class="process-number">4</div>
+                <h3>Begin Transformation</h3>
+                <p>Receive your intake questionnaire and timeline. Remaining 50% due upon completion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Guarantees Section -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="section-header">
+                <h2>Our Commitment to You</h2>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <h3>Payment Structure</h3>
+                    <p><strong>50% deposit</strong> required to begin work</p>
+                    <p><strong>50% upon completion</strong> of deliverables</p>
+                    <p>All payments processed via professional invoice</p>
+                </div>
+                <div class="trust-card">
+                    <h3>Guaranteed Turnaround</h3>
+                    <p><strong>Foundation:</strong> 7 business days</p>
+                    <p><strong>Ascent:</strong> 14 business days</p>
+                    <p><strong>Summit:</strong> 21 business days</p>
+                    <p>Rush delivery available upon request</p>
+                </div>
+                <div class="trust-card">
+                    <h3>Cancellation Policy</h3>
+                    <p>Cancel anytime before completion</p>
+                    <p><strong>$50 cancellation fee</strong> applies</p>
+                    <p>Deposit refunded minus cancellation fee</p>
+                    <p>No refunds after final delivery</p>
+                </div>
+                <div class="trust-card">
+                    <h3>What You Receive</h3>
+                    <p>✓ Multiple resume versions (PDF & Word)</p>
+                    <p>✓ ATS-optimized formatting</p>
+                    <p>✓ Cover letter template</p>
+                    <p>✓ LinkedIn optimization guide</p>
+                    <p>✓ 7-day revision period included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-content">
+            <h2>Strategic Career Architecture</h2>
+            <p>Ixorion Career Consulting specializes in transforming mid-career professionals into top-tier candidates for executive and high-growth roles. With a proven track record of helping clients secure positions paying $100K-$250K+, we combine strategic resume architecture with personalized career coaching to accelerate your professional trajectory.</p>
+            <p>Our methodology goes beyond traditional resume writing. We position you as the solution to your target company's most critical challenges, ensuring your application materials command attention from hiring managers and executive recruiters.</p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Career?</h2>
+        <p>Limited slots available - Apply to secure your position</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYQDsSySXIgKsVEKAulcPos14nfhfF6aQXAVye9YPCWpZuSw/viewform?usp=header" class="cta-button" target="_blank">Apply for Service</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ixorion Career Consulting. All rights reserved.</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">Investing in your career is the most valuable decision you'll make.</p>
+    </footer>
+
+</body>
+</html>
